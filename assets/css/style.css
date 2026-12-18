@@ -1,0 +1,663 @@
+/* =========================================================
+   ALKA FINANCE — Global Style
+   Tema: Ivory white + Deep Emerald + Champagne Gold + Clay
+   Gaya: Liquid Glass
+   ========================================================= */
+
+:root {
+  /* Palet "mahal" */
+  --ivory: #fbf9f5;
+  --pearl: #f4efe6;
+  --sand: #ebe3d5;
+  --ink: #1b1a17;
+  --ink-soft: #5d5a53;
+  --ink-mute: #8f8a80;
+
+  --emerald: #0e3b2e;
+  --emerald-2: #1d5c48;
+  --sage: #a9c3b0;
+  --gold: #b8935a;
+  --champagne: #e6d3ae;
+  --clay: #c98b6b;
+  --peach: #efcfb8;
+
+  --danger: #b5523b;
+  --success: #2f7a5c;
+
+  /* Liquid glass */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.22));
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-blur: blur(22px) saturate(170%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 24px rgba(255, 255, 255, 0.25),
+    0 30px 60px -30px rgba(14, 59, 46, 0.28),
+    0 8px 20px -12px rgba(27, 26, 23, 0.12);
+
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--ivory);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--champagne);
+  color: var(--emerald);
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin-inline: auto;
+}
+
+/* =========================================================
+   BACKGROUND YANG BERGERAK (aurora blobs + grain)
+   ========================================================= */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #ffffff 0%, var(--ivory) 45%, var(--pearl) 100%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.7;
+  will-change: transform;
+}
+
+.blob--gold {
+  width: 46vw;
+  height: 46vw;
+  top: -12vw;
+  right: -10vw;
+  background: radial-gradient(circle at 30% 30%, var(--champagne), rgba(230, 211, 174, 0) 70%);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+
+.blob--sage {
+  width: 40vw;
+  height: 40vw;
+  bottom: -14vw;
+  left: -10vw;
+  background: radial-gradient(circle at 60% 40%, var(--sage), rgba(169, 195, 176, 0) 70%);
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+
+.blob--clay {
+  width: 30vw;
+  height: 30vw;
+  top: 40%;
+  left: 45%;
+  background: radial-gradient(circle, var(--peach), rgba(239, 207, 184, 0) 70%);
+  animation: drift-c 30s ease-in-out infinite alternate;
+}
+
+.blob--emerald {
+  width: 22vw;
+  height: 22vw;
+  top: 20%;
+  left: 8%;
+  opacity: 0.28;
+  background: radial-gradient(circle, var(--emerald-2), rgba(29, 92, 72, 0) 70%);
+  animation: drift-b 34s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift-a {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(-8vw, 10vh) scale(1.15) rotate(25deg); }
+  100% { transform: translate(-3vw, 22vh) scale(0.95) rotate(-10deg); }
+}
+
+@keyframes drift-b {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(10vw, -8vh) scale(1.2); }
+  100% { transform: translate(18vw, -18vh) scale(0.9); }
+}
+
+@keyframes drift-c {
+  0% { transform: translate(0, 0) scale(0.9); }
+  50% { transform: translate(-14vw, -10vh) scale(1.1); }
+  100% { transform: translate(6vw, 12vh) scale(1); }
+}
+
+/* Lapisan grain halus supaya terasa "premium print" */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5%, 4%); }
+  40% { transform: translate(4%, -6%); }
+  60% { transform: translate(-3%, 7%); }
+  80% { transform: translate(6%, -2%); }
+}
+
+/* Cahaya yang mengikuti kursor */
+.cursor-glow {
+  position: fixed;
+  width: 520px;
+  height: 520px;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(230, 211, 174, 0.45), rgba(230, 211, 174, 0) 65%);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: multiply;
+}
+
+/* =========================================================
+   LIQUID GLASS
+   ========================================================= */
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Kilau cahaya (specular) yang ikut posisi mouse → efek "cair" */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--mx, 30%) var(--my, 0%),
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0) 45%
+  );
+  opacity: 0.55;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+/* Pinggiran kaca berkilau (refraksi) */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(230, 211, 174, 0.55) 30%,
+    rgba(255, 255, 255, 0.1) 55%,
+    rgba(169, 195, 176, 0.5) 80%,
+    rgba(255, 255, 255, 0.9)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.glass:hover::before {
+  opacity: 1;
+}
+
+.glass--dark {
+  background: linear-gradient(135deg, rgba(14, 59, 46, 0.92), rgba(29, 92, 72, 0.78));
+  color: var(--ivory);
+  border-color: rgba(230, 211, 174, 0.35);
+}
+
+.glass--dark::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 30%) var(--my, 0%),
+    rgba(230, 211, 174, 0.35),
+    rgba(230, 211, 174, 0) 50%
+  );
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.nav {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 50;
+  width: min(1180px, 94%);
+  border-radius: 999px;
+  padding: 10px 12px 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(from 200deg, var(--emerald), var(--emerald-2), var(--gold), var(--emerald));
+  color: var(--champagne);
+  font-size: 0.95rem;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.brand em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.nav__links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav__links a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav__links a:hover {
+  color: var(--emerald);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.nav__links a.is-active {
+  color: var(--ivory);
+  background: var(--emerald);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav__toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.nav__toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 4px auto;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+/* =========================================================
+   TOMBOL
+   ========================================================= */
+.btn {
+  --bg: var(--emerald);
+  --fg: var(--ivory);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: box-shadow 0.4s var(--ease-out);
+  box-shadow: 0 10px 24px -12px rgba(14, 59, 46, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out);
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+}
+
+.btn:hover {
+  box-shadow: 0 16px 34px -12px rgba(14, 59, 46, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn--gold {
+  --bg: linear-gradient(135deg, #c9a46a, #a9824a);
+  --fg: #fff;
+  box-shadow: 0 10px 24px -12px rgba(184, 147, 90, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn--ghost {
+  --bg: rgba(255, 255, 255, 0.55);
+  --fg: var(--emerald);
+  border: 1px solid rgba(14, 59, 46, 0.15);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.btn--sm {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn .arrow {
+  transition: transform 0.4s var(--ease-out);
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* =========================================================
+   TIPOGRAFI
+   ========================================================= */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald-2);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(184, 147, 90, 0.2);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.display em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--emerald-2);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* Kata hasil split (untuk animasi per kata) */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(27, 26, 23, 0.08);
+  background: rgba(255, 255, 255, 0.7);
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.input:focus {
+  border-color: var(--gold);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(184, 147, 90, 0.18);
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: 90vw;
+  margin-inline: auto;
+  z-index: 100;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--emerald);
+  opacity: 0;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  padding: 40px 0 50px;
+  margin-top: 60px;
+}
+
+.footer__inner {
+  padding: 26px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.88rem;
+}
+
+/* =========================================================
+   TIRAI TRANSISI HALAMAN
+   ========================================================= */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, var(--emerald), #0a2c22);
+  pointer-events: none;
+}
+
+.page-curtain__brand {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-style: italic;
+  color: var(--ivory);
+}
+
+.page-curtain__brand em {
+  color: var(--gold);
+}
+
+/* Wadah kartu yang bisa "miring" 3D saat hover */
+.tilt-scope {
+  perspective: 1400px;
+}
+
+/* Kartu yang dianimasikan oleh Motion: disembunyikan dulu */
+[data-motion-card] {
+  opacity: 0;
+}
+
+.no-js [data-motion-card] {
+  opacity: 1;
+}
+
+/* =========================================================
+   RESPONSIF
+   ========================================================= */
+@media (max-width: 860px) {
+  .nav {
+    border-radius: 24px;
+    flex-wrap: wrap;
+  }
+
+  .nav__toggle {
+    display: block;
+  }
+
+  .nav__links {
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    display: none;
+    padding: 8px 0 4px;
+  }
+
+  .nav.is-open .nav__links {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .grain {
+    animation: none;
+  }
+}
+
+/* Lapisan background (digerakkan oleh main.js) */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}

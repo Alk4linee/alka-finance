@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id" data-protected>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil · Alka Finance</title>
+  <meta name="description" content="Alka Finance — catatan pengeluaran harian mahasiswa." />
+
+  <!-- Font: Fraunces (judul) + Plus Jakarta Sans (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Style -->
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+
+  <!-- Cek login lebih dulu (sebelum konten tampil) -->
+  <script src="assets/js/auth.js"></script>
+</head>
+<body>
+  <!-- Background bergerak -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-layer" data-bg-speed="0.5"><div class="blob blob--gold"></div></div>
+    <div class="bg-layer" data-bg-speed="-0.35"><div class="blob blob--sage"></div></div>
+    <div class="bg-layer" data-bg-speed="0.25"><div class="blob blob--clay"></div></div>
+    <div class="bg-layer" data-bg-speed="-0.6"><div class="blob blob--emerald"></div></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Navbar (khusus setelah login) -->
+  <header class="nav glass">
+    <a href="index.html" class="brand"><span class="brand__mark">A</span>Alka<em>Finance</em></a>
+    <ul class="nav__links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="transaksi.html">Transaksi</a></li>
+      <li><a href="anggaran.html">Anggaran</a></li>
+      <li><a href="profil.html">Profil</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="btn btn--ghost btn--sm" data-logout>Keluar</button>
+      <button class="nav__toggle" aria-label="Buka menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="app">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Akun</span>
+          <h1 class="display page-head__title" data-split="load">Profil <em>Alka.</em></h1>
+        </div>
+      </div>
+
+      <section class="profile tilt-scope">
+        <article class="glass profile__card" data-motion-card data-hover>
+          <div class="avatar">A</div>
+          <h2 data-user-name>Alka</h2>
+          <p class="muted">Mahasiswa · pengguna Alka Finance</p>
+          <div class="profile__stats">
+            <div><b id="statCount" data-count="0">0</b><small>catatan</small></div>
+            <div><b id="statDays" data-count="0">0</b><small>hari tercatat</small></div>
+            <div><b id="statCats" data-count="0">0</b><small>kategori</small></div>
+          </div>
+          <button class="btn btn--block" data-logout>Keluar dari akun</button>
+        </article>
+
+        <article class="glass panel" data-motion-card data-hover="flat">
+          <div class="panel__head"><h3>Informasi akun</h3></div>
+          <ul class="info-list" id="infoList"></ul>
+          <div class="danger-zone">
+            <button class="btn btn--danger btn--sm" id="resetData">Reset data contoh</button>
+            <button class="btn btn--ghost btn--sm" data-logout>Logout</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="glass footer__inner" data-motion-card>
+        <a href="index.html" class="brand"><span class="brand__mark">A</span>Alka<em>Finance</em></a>
+        <span class="muted">© 2026 Alka Finance · Dibuat dengan GSAP, Lenis &amp; Motion.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Library animasi (sudah ada di folder vendor, jadi bisa jalan offline) -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/motion.min.js"></script>
+
+  <!-- Data & logika halaman -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/profil.js"></script>
+  <!-- Efek global: harus paling akhir -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

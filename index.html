@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda · Alka Finance</title>
+  <meta name="description" content="Alka Finance — website pencatat pengeluaran harian Alka, mahasiswa yang ingin uang sakunya tenang." />
+
+  <!-- Font: Fraunces (judul) + Plus Jakarta Sans (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Style -->
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+
+  <!-- Cek login lebih dulu (sebelum konten tampil) -->
+  <script src="assets/js/auth.js"></script>
+</head>
+<body>
+  <!-- Background bergerak -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-layer" data-bg-speed="0.5"><div class="blob blob--gold"></div></div>
+    <div class="bg-layer" data-bg-speed="-0.35"><div class="blob blob--sage"></div></div>
+    <div class="bg-layer" data-bg-speed="0.25"><div class="blob blob--clay"></div></div>
+    <div class="bg-layer" data-bg-speed="-0.6"><div class="blob blob--emerald"></div></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="nav glass">
+    <a href="index.html" class="brand"><span class="brand__mark">A</span>Alka<em>Finance</em></a>
+    <ul class="nav__links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="#fitur">Fitur</a></li>
+      <li><a href="#cara-kerja">Cara Kerja</a></li>
+    </ul>
+    <div class="nav__actions">
+      <div class="nav__actions" id="navAuth"></div>
+      <button class="nav__toggle" aria-label="Buka menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <span class="eyebrow">Catatan keuangan mahasiswa</span>
+          <h1 class="display hero__title" data-split="load">Uang saku <em>tenang,</em> kuliah pun senang.</h1>
+          <p class="hero__lead">Alka Finance membantu Alka mencatat setiap rupiah — dari es kopi susu sampai print tugas — supaya akhir bulan nggak lagi jadi drama.</p>
+          <div class="hero__cta">
+            <a href="login.html" class="btn">Mulai mencatat <span class="arrow">→</span></a>
+            <a href="#fitur" class="btn btn--ghost">Lihat fitur</a>
+          </div>
+        </div>
+
+        <div class="hero__visual tilt-scope" aria-hidden="true">
+          <div class="float float--main" data-speed="0.12" data-depth="1">
+            <div class="glass glass--dark float-card" data-motion-card data-hover>
+              <span class="mini-label">Sisa uang saku Desember</span>
+              <div class="big-number">Rp1.240.000</div>
+              <div class="mini-bars">
+                <span style="height:45%"></span><span style="height:70%"></span><span style="height:38%"></span>
+                <span style="height:85%"></span><span style="height:52%"></span><span style="height:30%"></span>
+                <span class="is-hi" style="height:64%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="float float--chip" data-speed="0.45" data-depth="2">
+            <div class="glass pill-glass" data-motion-card data-hover="flat"><span class="dot"></span>Hemat 12% minggu ini</div>
+          </div>
+          <div class="float float--small" data-speed="0.28" data-depth="-1.5">
+            <div class="glass float-card" data-motion-card data-hover>
+              <span class="mini-label">Anggaran makan</span>
+              <div class="big-number" style="font-size:1.5rem">Rp640rb <span class="muted" style="font-size:1rem">/ 900rb</span></div>
+              <div class="progress"><span data-width="71"></span></div>
+            </div>
+          </div>
+          <div class="float float--tag" data-speed="0.6" data-depth="-2.5">
+            <div class="glass pill-glass" data-motion-card data-hover="flat">☕ Es kopi susu <span class="muted">−Rp18.000</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll<i></i></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Catat setiap rupiah</span><span>Atur anggaran</span><span>Kenali kebiasaan jajan</span><span>Nabung pelan-pelan</span><span>Akhir bulan tetap tenang</span>
+      </div>
+    </div>
+
+    <!-- STATEMENT: kata menyala saat di-scroll -->
+    <section class="statement">
+      <div class="container">
+        <p class="statement__text" data-split="fade">Mahasiswa bukan boros — cuma lupa mencatat. Dengan Alka Finance, setiap jajan kecil terlihat jelas, setiap kategori punya batas, dan setiap akhir bulan terasa jauh lebih <em>tenang.</em></p>
+      </div>
+    </section>
+
+    <!-- FITUR -->
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Fitur</span>
+            <h2 class="section-title" data-split="scroll" style="margin-top:16px">Semua yang kamu butuh untuk <em>mengatur</em> uang saku.</h2>
+          </div>
+          <p class="muted">Dirancang khusus untuk ritme hidup mahasiswa: kiriman bulanan, jajan harian, dan tugas yang butuh biaya print.</p>
+        </div>
+
+        <div class="features tilt-scope">
+          <article class="glass glass--dark feature feature--wide" data-motion-card data-hover>
+            <div class="feature__icon">📊</div>
+            <h3>Dashboard harian yang jujur</h3>
+            <p>Lihat sisa uang saku, pengeluaran hari ini, rata-rata per hari, dan grafik tujuh hari terakhir dalam satu layar.</p>
+          </article>
+          <article class="glass feature" data-motion-card data-hover>
+            <div class="feature__icon">✍️</div>
+            <h3>Catat dalam 5 detik</h3>
+            <p>Nama, nominal, kategori — selesai. Ada tombol nominal cepat untuk jajan yang sering.</p>
+          </article>
+          <article class="glass feature" data-motion-card data-hover>
+            <div class="feature__icon">🎯</div>
+            <h3>Anggaran per kategori</h3>
+            <p>Tentukan batas makan, kopi, transport, dan lainnya. Warna berubah saat hampir habis.</p>
+          </article>
+          <article class="glass feature" data-motion-card data-hover>
+            <div class="feature__icon">☕</div>
+            <h3>Kenali kebiasaan jajan</h3>
+            <p>Tahu kategori paling boros bulan ini tanpa harus menghitung manual.</p>
+          </article>
+          <article class="glass feature" data-motion-card data-hover>
+            <div class="feature__icon">🔒</div>
+            <h3>Login pribadi</h3>
+            <p>Hanya Alka yang bisa masuk. Logout kapan saja dari navbar atau halaman profil.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARALLAX BAND -->
+    <section class="parallax-band">
+      <div class="parallax-band__layer" data-speed="-0.25" aria-hidden="true">
+        <span class="ring" style="width:520px;height:520px;left:-120px;top:10%"></span>
+        <span class="ring" style="width:340px;height:340px;right:-60px;top:45%"></span>
+      </div>
+      <div class="parallax-band__layer" data-speed="0.35" aria-hidden="true">
+        <span class="coin glass" style="width:110px;height:110px;left:10%;top:22%;font-size:1.6rem">Rp</span>
+        <span class="coin glass" style="width:70px;height:70px;right:16%;top:18%">✦</span>
+        <span class="coin glass" style="width:90px;height:90px;right:8%;bottom:20%;font-size:1.3rem">10k</span>
+      </div>
+      <div class="parallax-band__layer" data-speed="0.7" aria-hidden="true">
+        <span class="coin glass" style="width:56px;height:56px;left:24%;bottom:14%">☕</span>
+        <span class="coin glass" style="width:64px;height:64px;left:58%;top:8%">🍜</span>
+      </div>
+      <div class="container" style="display:grid;place-items:center">
+        <div class="glass parallax-band__content" data-motion-card>
+          <span class="eyebrow">Hitung-hitungan kecil</span>
+          <h2 class="section-title" data-split="scroll" style="margin:18px 0 14px">Rp10.000 per hari, kalau dicatat, bisa jadi <em>tabungan.</em></h2>
+          <p class="muted">Rp10.000 × 30 hari = Rp300.000 sebulan. Cukup untuk buku, tiket pulang kampung, atau dana darurat kecil.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section class="section" id="cara-kerja">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Cara kerja</span>
+            <h2 class="section-title" data-split="scroll" style="margin-top:16px">Tiga langkah, <em>tanpa ribet.</em></h2>
+          </div>
+        </div>
+        <div class="steps tilt-scope">
+          <article class="glass step" data-motion-card data-hover>
+            <div class="step__num">01</div>
+            <h3>Masuk ke akun</h3>
+            <p class="muted">Login sebagai Alka. Sesi tersimpan, jadi tidak perlu login ulang setiap buka.</p>
+          </article>
+          <article class="glass step" data-motion-card data-hover>
+            <div class="step__num">02</div>
+            <h3>Catat pengeluaran</h3>
+            <p class="muted">Setiap beli sesuatu, langsung catat di halaman Transaksi. Cepat dan rapi.</p>
+          </article>
+          <article class="glass step" data-motion-card data-hover>
+            <div class="step__num">03</div>
+            <h3>Pantau &amp; atur</h3>
+            <p class="muted">Cek dashboard tiap malam dan sesuaikan anggaran kalau ada kategori yang mulai bocor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="glass glass--dark cta" data-motion-card data-hover="flat">
+          <h2 class="section-title" data-split="scroll">Siap bikin akhir bulan lebih <em>damai?</em></h2>
+          <p>Masuk sekarang dan lihat ke mana saja uang saku Alka pergi bulan ini.</p>
+          <a href="login.html" class="btn btn--gold">Masuk sebagai Alka <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="glass footer__inner" data-motion-card>
+        <a href="index.html" class="brand"><span class="brand__mark">A</span>Alka<em>Finance</em></a>
+        <span class="muted">© 2026 Alka Finance · Dibuat dengan GSAP, Lenis &amp; Motion.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Library animasi (sudah ada di folder vendor, jadi bisa jalan offline) -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/motion.min.js"></script>
+
+  <!-- Data & logika halaman -->
+  <script src="assets/js/data.js"></script>
+  <!-- Efek global: harus paling akhir -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

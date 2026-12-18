@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id" data-guest-only>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk · Alka Finance</title>
+  <meta name="description" content="Alka Finance — catatan pengeluaran harian mahasiswa." />
+
+  <!-- Font: Fraunces (judul) + Plus Jakarta Sans (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Style -->
+  <link rel="stylesheet" href="assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+
+  <!-- Cek login lebih dulu (sebelum konten tampil) -->
+  <script src="assets/js/auth.js"></script>
+</head>
+<body>
+  <!-- Background bergerak -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-layer" data-bg-speed="0.5"><div class="blob blob--gold"></div></div>
+    <div class="bg-layer" data-bg-speed="-0.35"><div class="blob blob--sage"></div></div>
+    <div class="bg-layer" data-bg-speed="0.25"><div class="blob blob--clay"></div></div>
+    <div class="bg-layer" data-bg-speed="-0.6"><div class="blob blob--emerald"></div></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav glass">
+    <a href="index.html" class="brand"><span class="brand__mark">A</span>Alka<em>Finance</em></a>
+    <div class="nav__actions">
+      <a href="index.html" class="btn btn--ghost btn--sm">← Kembali ke beranda</a>
+    </div>
+  </header>
+
+  <main class="container auth">
+    <section>
+      <span class="eyebrow">Selamat datang kembali</span>
+      <h1 class="display auth__title" data-split="load">Halo lagi, <em>Alka.</em> Yuk cek dompetmu.</h1>
+      <p class="muted" style="max-width:460px">Masuk untuk melihat sisa uang saku, mencatat jajan hari ini, dan mengatur anggaran bulan ini.</p>
+      <div class="glass auth__quote" data-motion-card data-hover="flat">
+        <p>“Bukan soal berapa banyak uang sakunya, tapi seberapa sadar kita memakainya.”</p>
+      </div>
+    </section>
+
+    <section class="glass auth__card" data-motion-card>
+      <h2>Masuk</h2>
+      <p class="muted">Gunakan akun Alka untuk melanjutkan.</p>
+
+      <form class="auth__form" id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input class="input" id="username" name="username" type="text" placeholder="alka" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input class="input" id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+            <button type="button" id="togglePass">Lihat</button>
+          </div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.88rem" class="muted">
+          <input type="checkbox" name="remember" checked /> Ingat saya di perangkat ini
+        </label>
+        <p class="auth__error" id="loginError" role="alert"></p>
+        <button type="submit" class="btn btn--block">Masuk <span class="arrow">→</span></button>
+      </form>
+
+      <div class="auth__hint">
+        Akun demo — username: <code>alka</code> · password: <code>alka123</code>
+      </div>
+    </section>
+  </main>
+
+  <!-- Library animasi (sudah ada di folder vendor, jadi bisa jalan offline) -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/motion.min.js"></script>
+
+  <!-- Data & logika halaman -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/login.js"></script>
+  <!-- Efek global: harus paling akhir -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
